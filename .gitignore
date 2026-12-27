@@ -9,3 +9,24 @@ __pycache__/
 dist/
 evidencias/
 !evidencias/README.md
+
+# Terraform
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+
+# Credenciales y variables locales
+.env
+.env.*
+!.env.example
+
+# Archivos Python
+__pycache__/
+*.pyc
+
+# Paquetes generados
+lambda/function.zip
+dist/
