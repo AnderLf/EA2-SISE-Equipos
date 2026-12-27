@@ -38,11 +38,12 @@ pipeline {
         }
 
         stage('Construir imagen Docker') {
-            steps {
-                sh 'docker build -t sise-equipos-frontend:jenkins ./frontend'
-            }
+    steps {
+        withEnv(['DOCKER_HOST=tcp://host.docker.internal:2375']) {
+            sh 'docker build -t sise-equipos-frontend:jenkins ./frontend'
         }
     }
+}
 
     post {
         always {
