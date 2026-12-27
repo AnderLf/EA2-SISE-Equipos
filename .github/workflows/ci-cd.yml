@@ -1,3 +1,4 @@
+
 name: EA2 - SISE Equipos CI
 
 on:
@@ -32,7 +33,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
 
-      - name: Validar configuración Terraform
+      - name: Configurar Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.7.2"
@@ -43,7 +44,7 @@ jobs:
           terraform init -backend=false
           terraform validate
 
-           - name: Generar ZIP de Lambda
+      - name: Generar ZIP de Lambda
         run: |
           python -c "import zipfile; z=zipfile.ZipFile('lambda/function.zip','w',zipfile.ZIP_DEFLATED); z.write('lambda/app.py','app.py'); z.close()"
 
