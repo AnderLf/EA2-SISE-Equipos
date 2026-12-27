@@ -5,11 +5,17 @@ pipeline {
         timestamps()
     }
 
+    environment {
+        DOCKER_HOST = 'tcp://host.docker.internal:2375'
+    }
+
     stages {
         stage('Verificar entorno') {
             steps {
                 sh 'git rev-parse --short HEAD'
                 sh 'python3 --version'
+                sh 'terraform -version'
+                sh 'docker version'
             }
         }
 
@@ -38,12 +44,11 @@ pipeline {
         }
 
         stage('Construir imagen Docker') {
-    steps {
-        withEnv(['DOCKER_HOST=tcp://host.docker.internal:2375']) {
-            sh 'docker build -t sise-equipos-frontend:jenkins ./frontend'
+            steps {
+                sh 'docker build -t sise-equipos-frontend:jenkins ./frontend'
+            }
         }
     }
-}
 
     post {
         always {
